@@ -3,11 +3,9 @@ package com.spirng.security.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
-import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 import static org.springframework.security.config.Customizer.withDefaults;
@@ -21,15 +19,13 @@ public class SpringSecurityConfig {
         httpSecurity
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(autherise ->{
-                    autherise.requestMatchers("/api/v1/public").permitAll() // This is good, but it might be overridden by basic auth
+                    autherise.requestMatchers("/api/v1/public").permitAll()
+                             .requestMatchers("/api/v1/customer/save").permitAll()
                             .requestMatchers("/api/v1/private").authenticated();
-                          //  .anyRequest().authenticated();
+
                 });
 
-        httpSecurity.httpBasic(withDefaults());  // Basic auth will still be applied globally, causing 401 on /api/v1/public
-
-        // Allow anonymous access to /api/v1/public without requiring basic auth
-        //httpSecurity.anonymous().disable(); // Disable anonymous access if needed
+        httpSecurity.httpBasic(withDefaults());
 
         return httpSecurity.build();
     }
@@ -47,4 +43,10 @@ public class SpringSecurityConfig {
 //                        .build()
 //        );
 //    }
+
+    @Bean
+    public PasswordEncoder getPasswordEncoder(){
+
+        return PasswordEncoderFactories.createDelegatingPasswordEncoder();
+    }
 }
