@@ -34,17 +34,17 @@ public class SpringSecurityConfig {
         return httpSecurity.build();
     }
 
-    @Bean
-    public UserDetailsService userDetailsService() {
-        return new InMemoryUserDetailsManager(
-                User.withUsername("user")
-                        .password("{noop}password")
-                        .roles("USER")
-                        .build(),
-                User.withUsername("admin")
-                        .password("{noop}admin")
-                        .roles("ADMIN")
-                        .build()
-        );
-    }
+//    @Bean
+//    public UserDetailsService userDetailsService() {
+//        return new InMemoryUserDetailsManager(
+//                User.withUsername("user")
+//                        .password("{noop}password")
+//                        .roles("USER")
+//                        .build(),
+//                User.withUsername("admin")
+//                        .password("{noop}admin")
+//                        .roles("ADMIN")
+//                        .build()
+//        );
+//    }
 }
